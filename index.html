@@ -232,7 +232,7 @@
 
   <!-- ============ PROJECTS ============ -->
   <section class="sec" id="projects">
-    <div class="sec-head"><h2>Projects</h2><p>Three case studies and two smaller builds</p></div>
+    <div class="sec-head"><h2>Projects</h2><p>Four case studies and two smaller builds</p></div>
 
     <article class="case" aria-labelledby="p1">
       <div class="case-no" aria-hidden="true">01</div>
@@ -292,8 +292,38 @@
       </div>
     </article>
 
-    <article class="case" aria-labelledby="p2">
+    <article class="case" aria-labelledby="p-js">
       <div class="case-no" aria-hidden="true">03</div>
+      <div class="case-main">
+        <h3 id="p-js">Web App Penetration Test: OWASP Juice Shop</h3>
+        <p class="meta"><strong>Introduction to Computer Security (ECE 4115), Georgia Tech.</strong> December 2026.</p>
+
+        <div class="cols">
+          <div><h4>Problem</h4><p>Test an online store the way an outside attacker would, prove each weakness with a working exploit, and explain how to fix it. Juice Shop is a deliberately vulnerable training app, and I ran it only on my own machine.</p></div>
+          <div><h4>What I did</h4><p>Manual testing with the browser, DevTools and curl, then reading the app's source to confirm root causes. Findings include SQL injection, XXE, forged JWTs, SSRF and broken access control.</p><p>I wrote it up as a 20-page report with CVSS scores and fixes, including code-level fixes for the login SQL injection and the DOM XSS.</p></div>
+        </div>
+
+        <div class="figs">
+          <div class="fig"><b>10</b><span>Weaknesses confirmed, 2 rated critical</span></div>
+          <div class="fig"><b>13</b><span>Challenges behind the findings, up to the top 6-star level</span></div>
+          <div class="fig"><b>24</b><span>User records returned to a forged, unsigned token</span></div>
+          <div class="fig"><b>0</b><span>Automated scanners used</span></div>
+        </div>
+
+        <div class="cols">
+          <div><h4>Code execution without a shell</h4><p>The profile page evaluated part of the username as code, but the textbook payloads just echoed back. The source showed why: they were throwing errors, not hitting a sandbox.</p><p>The container also had no shell, so I ran the Node binary directly and got code execution as a non-root user. I did not complete the app's own challenge for this bug, so it is not counted in the 10.</p></div>
+          <div><h4>What I learned</h4><p>A failed exploit is not proof that something is safe. Removing the shell blocked the standard payloads, not the bug. Running as non-root is what limited the damage.</p><p>Reading the code also beat guessing. I planned to steal the private key to forge a signed token, until the source showed the public key was enough.</p></div>
+        </div>
+
+        <dl class="foot">
+          <dt>Tools</dt><dd>Browser DevTools, curl, source code review</dd>
+          <dt>Methods</dt><dd>OWASP WSTG, OWASP Top 10, CVSS v3.1</dd>
+        </dl>
+      </div>
+    </article>
+
+    <article class="case" aria-labelledby="p2">
+      <div class="case-no" aria-hidden="true">04</div>
       <div class="case-main">
         <h3 id="p2">World Cup Prediction Model</h3>
 
@@ -334,7 +364,7 @@
     </article>
 
     <article class="case" aria-labelledby="p3">
-      <div class="case-no" aria-hidden="true">04</div>
+      <div class="case-no" aria-hidden="true">05</div>
       <div class="case-main">
         <h3 id="p3">Hardware and embedded</h3>
         <div class="small">
